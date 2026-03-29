@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Mafe 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    overflow-x:hidden;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* INICIO */
+#inicio{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(#fff,#ffd6e7);
+}
+
+.boton{
+    padding:18px 30px;
+    font-size:22px;
+    border:none;
+    border-radius:50px;
+    background:#ff4da6;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+    50%{transform:scale(1.1);}
+}
+
+/* CONTENIDO */
+#contenido{display:none;}
+
+.seccion{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    opacity:0;
+    transform:translateY(40px) scale(0.95);
+    transition:1s;
+}
+
+.seccion.visible{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+h1,h2{
+    font-family:'Great Vibes';
+    color:#ff4da6;
+    text-align:center;
+}
+
+/* CARTA */
+.carta{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(255,0,100,0.2);
+    max-width:500px;
+}
+
+/* PASTEL */
+.vela{
+    width:12px;
+    height:45px;
+    background:#ff4da6;
+    margin:auto;
+    position:relative;
+}
+
+.flama{
+    width:12px;
+    height:12px;
+    background:orange;
+    border-radius:50%;
+    position:absolute;
+    top:-12px;
+    animation:parpadeo 0.4s infinite;
+}
+
+@keyframes parpadeo{
+    50%{opacity:0.5;}
+}
+
+.soplar{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    background:#ff4da6;
+    color:white;
+    border-radius:20px;
+}
+
+/* GALERIA */
+.fotos{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.fotos img{
+    width:45%;
+    max-width:180px;
+    margin:5px;
+    border-radius:15px;
+    transition:0.5s;
+}
+
+.fotos img:hover{
+    transform:scale(1.1);
+}
+
+/* FINAL */
+.final{
+    font-size:45px;
+    text-align:center;
+}
+
+/* FUEGOS */
+.fuego{
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:red;
+    border-radius:50%;
+    animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INICIO -->
+<div id="inicio">
+<button class="boton" onclick="entrar()">¡Happy Birthday! 🎉</button>
+</div>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+<source src="starshopping.mp3">
+</audio>
+
+<!-- SONIDO SOPLAR -->
+<audio id="soplo">
+<source src="soplar.mp3">
+</audio>
+
+<!-- CONTENIDO -->
+<div id="contenido">
+
+<section class="seccion">
+<h1>Mafe 💖</h1>
+<div class="carta">
+Hola mafe, quiero pasar a dejarte este mensajito para ti. Este día tan lindo se cumplen 21 años de que llegaste a esta vida, tantas cosas buenas y algunas malas todo lo que has vivido te ha llevado hasta aquí, gracias por ser quien eres al día de hoy realmente tenerte de amistad ha sido una gran felicidad ya que estuviste en momentos donde yo no sabia que hacer y eso, pero bueno después de todo siempre te dije que estaré contigo siempre. ¡Feliz Cumpleaños Mafecita! Te deseo lo mejor y un gran amor lindo. Nunca cambies mamecita que aun pienso que eres muy linda. Con amor -Tu amigo Jose.
+</div>
+</section>
+
+<section class="seccion">
+<h2>Sopla tu velita 🎂</h2>
+<div class="vela"><div class="flama" id="flama"></div></div>
+<button class="soplar" onclick="soplar()">Soplar 💨</button>
+</section>
+
+<section class="seccion">
+<h2>Momentos Felices 💕</h2>
+<div class="fotos">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+</div>
+</section>
+
+<section class="seccion final">
+FELIZ CUMPLE MAFE 💖
+</section>
+
+</div>
+
+<script>
+
+/* ENTRAR */
+function entrar(){
+inicio.style.display="none";
+contenido.style.display="block";
+musica.play();
+navigator.vibrate?.(100);
+mostrarSecciones();
+}
+
+/* SCROLL ANIMADO */
+function mostrarSecciones(){
+let secciones=document.querySelectorAll(".seccion");
+
+let observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+navigator.vibrate?.(50);
+}
+});
+},{threshold:0.3});
+
+secciones.forEach(sec=>observer.observe(sec));
+}
+
+/* SOPLAR */
+function soplar(){
+flama.style.display="none";
+soplo.play();
+navigator.vibrate?.([100,50,100]);
+fuegos();
+}
+
+/* FUEGOS */
+function fuegos(){
+for(let i=0;i<120;i++){
+let f=document.createElement("div");
+f.className="fuego";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+
+f.style.setProperty('--x',(Math.random()-0.5)*250+"px");
+f.style.setProperty('--y',(Math.random()-0.5)*250+"px");
+
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+</script>
+
+</body>
+</html>
